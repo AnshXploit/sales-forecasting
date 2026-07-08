@@ -15,7 +15,10 @@ st.set_page_config(page_title="Sales Forecasting Dashboard", layout="wide")
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv('train.csv')
+    import os
+    # Works both locally and on Streamlit Cloud
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    df = pd.read_csv(os.path.join(base_dir, 'train.csv'))
     df['Order Date'] = pd.to_datetime(df['Order Date'], format='%d/%m/%Y')
     df['Ship Date'] = pd.to_datetime(df['Ship Date'], format='%d/%m/%Y')
     df['Year'] = df['Order Date'].dt.year
